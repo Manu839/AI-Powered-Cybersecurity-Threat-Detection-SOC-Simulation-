@@ -1,0 +1,15 @@
+title: Suspicious High Volume Network Traffic
+id: 9b6c4d83-2e75-4f10-a391-5e8b2c7d4063
+status: experimental
+description: Detects unusually high network traffic rates that may indicate denial of service activity.
+logsource:
+  category: network_connection
+detection:
+  selection:
+    rate:
+      greater_than: 1000
+  condition: selection
+level: critical
+tags:
+  - attack.impact
+  - attack.t1498

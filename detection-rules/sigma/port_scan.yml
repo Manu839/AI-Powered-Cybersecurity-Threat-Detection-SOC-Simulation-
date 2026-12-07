@@ -1,0 +1,15 @@
+title: Suspicious Network Port Scanning
+id: 7d4e2a91-8f63-4b20-a571-9c8d2f6e1041
+status: experimental
+description: Detects unusually high connection attempts to different destination ports from a single source.
+logsource:
+  category: network_connection
+detection:
+  selection:
+    ct_src_dport_ltm:
+      greater_than: 10
+  condition: selection
+level: high
+tags:
+  - attack.reconnaissance
+  - attack.t1046

@@ -1,0 +1,15 @@
+title: Potential Brute Force Attack
+id: 8a5f3b72-9c14-4e61-b280-6d7a1f9c3052
+status: experimental
+description: Detects repeated connection attempts that may indicate brute force activity.
+logsource:
+  category: network_connection
+detection:
+  selection:
+    ct_dst_sport_ltm:
+      greater_than: 10
+  condition: selection
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110

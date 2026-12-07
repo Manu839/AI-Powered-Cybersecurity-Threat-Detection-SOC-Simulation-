@@ -1,0 +1,79 @@
+
+[
+  {
+    "rule_id": "SOC-001",
+    "name": "Suspicious Port Scanning",
+    "description": "Detects unusually high connection attempts to different destination ports.",
+    "severity": "HIGH",
+    "conditions": {
+      "ct_src_dport_ltm": {
+        "operator": "greater_than",
+        "value": 10
+      }
+    },
+    "enabled": true
+  },
+  {
+    "rule_id": "SOC-002",
+    "name": "Potential Denial of Service",
+    "description": "Detects unusually high network traffic rates.",
+    "severity": "CRITICAL",
+    "conditions": {
+      "rate": {
+        "operator": "greater_than",
+        "value": 1000
+      }
+    },
+    "enabled": true
+  },
+  {
+    "rule_id": "SOC-003",
+    "name": "Suspicious Data Transfer",
+    "description": "Detects unusually large source data transfers.",
+    "severity": "MEDIUM",
+    "conditions": {
+      "sbytes": {
+        "operator": "greater_than",
+        "value": 1000000
+      }
+    },
+    "enabled": true
+  },
+
+{
+  "rule_id": "SOC-004",
+  "name": "Potential FTP Brute Force Activity",
+  "description": "Detects repeated FTP login attempts that may indicate brute-force activity.",
+  "severity": "HIGH",
+  "conditions": {
+    "is_ftp_login": {
+      "operator": "equals",
+      "value": 1
+    },
+    "ct_ftp_cmd": {
+      "operator": "greater_than",
+      "value": 4
+    }
+  },
+  "enabled": true
+}
+,
+{
+  "rule_id": "SOC-005",
+  "name": "Snort ICMP Traffic Detection",
+  "description": "Detects ICMP traffic identified by the Snort intrusion detection system.",
+  "severity": "HIGH",
+  "conditions": {
+    "event_type": {
+      "operator": "equals",
+      "value": "SNORT_ALERT"
+    },
+    "protocol": {
+      "operator": "equals",
+      "value": "ICMP"
+    }
+  },
+  "enabled": true
+}
+
+]

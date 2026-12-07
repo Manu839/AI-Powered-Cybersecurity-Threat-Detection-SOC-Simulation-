@@ -1,0 +1,11 @@
+actual,prediction,classification,confidence,attack_probability,correct
+Normal,1,Attack,0.7377,0.7377,False
+Normal,1,Attack,0.72,0.72,False
+Normal,1,Attack,0.6469,0.6469,False
+Normal,1,Attack,0.5955,0.5955,False
+Normal,1,Attack,0.625,0.625,False
+Normal,1,Attack,0.6974,0.6974,False
+Normal,1,Attack,0.6766,0.6766,False
+Normal,1,Attack,0.6987,0.6987,False
+Normal,0,Normal,0.9979,0.0021,True
+Normal,0,Normal,0.9979,0.0021,True
